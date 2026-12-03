@@ -131,10 +131,9 @@ p{margin:0 0 1em}
 
 /* ---------- ticker ---------- */
 .ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--navy)}
-.ticker-track{display:flex;gap:56px;width:max-content;padding:20px 0;animation:tick 38s linear infinite;font:600 clamp(18px,1.6vw,24px)/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.ticker-track{display:flex;gap:56px;width:max-content;padding:20px 0;margin-left:-240px;will-change:transform;font:600 clamp(18px,1.6vw,24px)/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
 .ticker-track span{display:inline-flex;align-items:center;gap:56px}
 .ticker-track span::after{content:"";width:8px;height:8px;background:var(--amber);transform:rotate(45deg)}
-@keyframes tick{to{transform:translateX(-50%)}}
 
 /* ---------- about ---------- */
 .about{position:relative;padding:clamp(96px,14vw,190px) 0;overflow:hidden}
@@ -318,7 +317,7 @@ p{margin:0 0 1em}
   </section>
 
   <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
+    <div class="ticker-track" data-x="0.3">
       <span>Sattelzugmaschinen</span><span>Gardinenauflieger</span><span>Megaauflieger</span><span>Kühlauflieger</span><span>Kofferauflieger</span><span>Containerchassis</span>
       <span>Sattelzugmaschinen</span><span>Gardinenauflieger</span><span>Megaauflieger</span><span>Kühlauflieger</span><span>Kofferauflieger</span><span>Containerchassis</span>
     </div>
