@@ -145,6 +145,7 @@ p{margin:0 0 1em;text-wrap:pretty}
 /* ---------- about ---------- */
 .about{position:relative;padding:clamp(96px,12vw,176px) 0 clamp(88px,10vw,150px);overflow:hidden}
 .ghost{position:absolute;top:clamp(24px,4vw,56px);left:0;white-space:nowrap;font:900 italic clamp(110px,17vw,280px)/.8 var(--display);text-transform:uppercase;color:var(--mist);pointer-events:none;will-change:transform;z-index:0}
+.ghost::after{content:"Geradeaus Geradeaus"}
 .about-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,96px);align-items:center}
 .about h2{font-size:clamp(38px,4.4vw,68px);margin:20px 0 28px}
 .about .lead{font-size:clamp(19px,.7vw + 13px,23px);color:var(--ink);line-height:1.5;margin-bottom:22px}
@@ -323,7 +324,7 @@ p{margin:0 0 1em;text-wrap:pretty}
   </div>
 
   <section class="about" id="ueber-uns" aria-labelledby="about-h">
-    <div class="ghost" data-x="-0.4" aria-hidden="true">Geradeaus Geradeaus</div>
+    <div class="ghost" data-x="-0.4" aria-hidden="true"></div>
     <div class="wrap">
       <div class="about-grid">
         <div>
