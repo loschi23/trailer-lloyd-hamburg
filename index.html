@@ -532,12 +532,14 @@ p{margin:0 0 1em}
     btn.setAttribute('aria-label', playing?'Hintergrundvideo pausieren':'Hintergrundvideo abspielen');
     icon.setAttribute('d', playing?'M4 2h3v12H4zM9 2h3v12H9z':'M4 2l10 6-10 6z');
   }
-  if(reduce.matches){ v.removeAttribute('autoplay'); v.pause(); setState(false); }
-  else { var p=v.play(); if(p&&p.catch) p.catch(function(){ setState(false); }); }
-  btn.addEventListener('click',function(){ if(v.paused){ v.play(); setState(true);} else { v.pause(); setState(false);} });
+  var userPaused=false;
+  function tryPlay(){ if(userPaused||reduce.matches) return; var p=v.play(); if(p&&p.then) p.then(function(){setState(true);},function(){setState(false);}); }
+  if(reduce.matches){ v.removeAttribute('autoplay'); v.pause(); setState(false); } else tryPlay();
+  btn.addEventListener('click',function(){ if(v.paused){ userPaused=false; v.play(); setState(true);} else { userPaused=true; v.pause(); setState(false);} });
+  d.addEventListener('visibilitychange',function(){ if(!d.hidden) tryPlay(); });
   /* pause when off-screen to save battery */
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){ if(btn.getAttribute('aria-pressed')==='true') return; e[0].isIntersecting? v.play().catch(function(){}) : v.pause(); }).observe(v);
+    new IntersectionObserver(function(e){ if(e[0].isIntersecting) tryPlay(); else v.pause(); }).observe(v);
   }
 
   /* --- open / closed (Europe/Berlin) --- */
