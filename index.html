@@ -21,8 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zwei weiße Sattelzüge mit Trailer-Lloyd-Schriftzug auf dem Betriebshof">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="media/hero-poster-1280.webp" media="(max-width: 900px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/hero-poster.webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/sw/scene0.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/Mulish-900i-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/Roboto-400-latin.woff2" crossorigin>
 <script type="application/ld+json">
@@ -108,33 +107,51 @@ p{margin:0 0 1em;text-wrap:pretty}
 @media (max-width:980px){.nav a:not(.btn){display:none}}
 @media (max-width:560px){:root{--hdr:64px}.brand img{width:131px;height:33px}.nav .btn{padding:0 14px}.nav .btn .lbl{display:none}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:max(640px,100svh);padding-top:var(--hdr);overflow:hidden;background:#fff}
-.hero-copy{position:relative;z-index:2;align-self:center;padding:clamp(40px,7vh,88px) 0 clamp(40px,7vh,88px) max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));padding-right:clamp(24px,3vw,48px);will-change:transform,opacity}
-.hero h1{font-size:clamp(42px,4.9vw,80px);margin:22px 0 24px}
-.hero h1 em{font-style:inherit;color:var(--violet)}
-.hero-lead{max-width:36ch;font-size:clamp(18px,.6vw + 13px,21px);color:var(--muted);margin-bottom:34px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:14px 18px;padding-left:6px}
-.hero-facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:36px 0 0;padding:20px 0 0;border-top:1px solid var(--line);list-style:none;font-size:15px;color:var(--muted)}
-.hero-facts a{text-decoration:none;color:var(--ink);font-weight:500}
-.hero-facts a:hover{color:var(--violet)}
-.hero-visual{position:relative;margin-left:-9vw;clip-path:polygon(16vw 0,100% 0,100% 100%,0 100%);overflow:hidden;background:var(--mist)}
-.hero-media{position:absolute;inset:-9% 0;will-change:transform}
-.hero-media video{width:100%;height:100%;object-fit:cover;object-position:34% 60%}
-.hero-meta{position:absolute;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:2;display:flex;align-items:center;gap:10px}
-.status{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;background:#fff;color:var(--ink);font:500 15px/1 var(--body);box-shadow:0 6px 20px rgba(17,17,17,.12)}
+/* ---------- scroll world (replaces the hero) ---------- */
+#world{--sw-bg:#fff;--sw-ink:var(--ink);--sw-ink-soft:var(--muted);--sw-accent:var(--violet);--sw-font-display:var(--display);--sw-font-body:var(--body);position:relative}
+#world .sw-topbar,#world .sw-scrollbar{display:none}
+#world .sw-sky{background:var(--mist)}
+#world .sw-sky__grad,#world .sw-sky__glow,#world .sw-particles{display:none}
+#world .sw-stage{top:var(--hdr)}
+#world .sw-copylayer{top:var(--hdr)}
+#world .sw-copylayer::before{width:min(66vw,1040px);background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 44%,rgba(255,255,255,.6) 66%,rgba(255,255,255,0) 100%)}
+#world .sw-copy{left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));width:min(40vw,540px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#world .sw-copy__num{font:800 italic 13px/1 var(--display);letter-spacing:.12em;color:var(--lav)}
+#world .sw-copy__eyebrow{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font:800 italic 14px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+#world .sw-copy__eyebrow::before{content:"";width:28px;height:4px;background:currentColor;transform:skewX(var(--skew))}
+#world .sw-copy__title{font-size:clamp(34px,3.5vw,60px);margin:18px 0 0;text-shadow:none;letter-spacing:-.005em;line-height:1.02}
+#world .sw-copy__body{max-width:38ch;margin-top:20px;font-size:clamp(17px,.5vw + 13px,20px);line-height:1.6;color:var(--muted);text-shadow:none}
+#world .sw-copy__tags{gap:8px 10px;margin-top:24px}
+#world .sw-copy__tags li{border:0;border-radius:0;padding:8px 14px;background:var(--mist);color:var(--ink);font:800 italic 13px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+#world .sw-route::before{background:var(--violet)}
+#world .sw-route__label{border-radius:0;font:800 italic 12px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;padding:7px 11px}
+#world .sw-hint{bottom:30px;font:800 italic 12px/1 var(--display);letter-spacing:.12em;color:var(--muted)}
+#world .sw-hint i{border-radius:12px}
+#world.sw-past .sw-sky,#world.sw-past .sw-stage,#world.sw-past .sw-copylayer,#world.sw-past .sw-route,#world.sw-past .sw-hint{visibility:hidden}
+.w-cta{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:30px;padding-left:6px}
+.w-facts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none;font-size:15px;color:var(--muted)}
+.w-facts a{text-decoration:none;color:var(--ink);font-weight:500}
+.w-facts a:hover{color:var(--violet)}
+.status{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font:500 15px/1 var(--body)}
 .status i{width:9px;height:9px;border-radius:50%;background:#A39DAA}
 .status.open i{background:#2E9E5B}
-.vid-toggle{width:44px;height:44px;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(17,17,17,.12)}
-.vid-toggle:hover{color:var(--violet)}
-.vid-toggle svg{width:14px;height:14px}
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-visual{order:-1;margin-left:0;height:min(58svh,520px);clip-path:polygon(0 0,100% 0,100% calc(100% - 9vw),0 100%)}
-  .hero-media video{object-position:30% 62%}
-  .hero-copy{padding:28px var(--pad) 56px}
-  .hero-meta{bottom:calc(9vw + 12px)}
+.after-world{position:relative;z-index:45;background:#fff}
+@media (max-width:860px){
+  #world .sw-copylayer::before{width:100%;top:auto;bottom:0;height:72%;background:linear-gradient(0deg,#fff 30%,rgba(255,255,255,.88) 58%,rgba(255,255,255,0) 100%)}
+  #world .sw-copy{left:var(--pad);right:var(--pad);width:auto;top:auto;display:block}
+  #world .sw-copy__title{font-size:clamp(30px,8vw,44px);margin-top:12px}
+  #world .sw-copy__body{margin-top:12px;font-size:16px}
+  #world .sw-copy__tags{margin-top:16px}
+  .w-cta{margin-top:20px}
+  .w-facts{display:none}
+  #world .sw-copy__tags,#world .sw-route,#world .sw-copy:last-child .w-cta{display:none}
+  #world .sw-copy__num{display:none}
+  #world .sw-copy{bottom:calc(84px + env(safe-area-inset-bottom))}
+  #world .sw-hint{display:none}
+  .w-cta .btn-outline{display:none}
+  #world .sw-copy__eyebrow{margin-top:0}
 }
+@media (max-width:560px){.w-cta .btn{min-height:48px;padding:0 18px;font-size:14px}}
 
 /* ---------- band ---------- */
 .band{position:relative;background:var(--violet);color:#fff;overflow:hidden;padding:clamp(22px,3vw,36px) 0}
@@ -251,14 +268,11 @@ p{margin:0 0 1em;text-wrap:pretty}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
-.js .hero .ld{opacity:0;transform:translateY(22px);animation:ld 1s var(--ease) forwards}
-.js .hero .ld:nth-child(2){animation-delay:.1s}.js .hero .ld:nth-child(3){animation-delay:.2s}.js .hero .ld:nth-child(4){animation-delay:.3s}.js .hero .ld:nth-child(5){animation-delay:.4s}
-@keyframes ld{to{opacity:1;transform:none}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv,.js .hero .ld{opacity:1;transform:none}
+  .js .rv{opacity:1;transform:none}
   [data-depth],[data-x]{transform:none!important;opacity:1!important}
 }
 </style>
@@ -286,37 +300,26 @@ p{margin:0 0 1em;text-wrap:pretty}
   </div>
 </header>
 
-<main id="main">
-  <section class="hero" id="top" aria-label="Einleitung">
-    <div class="hero-copy" data-depth="0.1" data-fade>
-      <span class="kicker ld">Lkw-Vermietung · Hamburg</span>
-      <h1 class="ld">Trailer und Zug&shy;maschinen <em>mieten</em></h1>
-      <p class="hero-lead ld">Sattelzugmaschinen und Auflieger aller Art für Ihr Transportgeschäft – vom Rethedamm aus, verbindlich und geradeaus.</p>
-      <div class="hero-cta ld">
-        <a class="btn btn-primary" href="tel:+49407524680"><span><svg aria-hidden="true"><use href="#i-phone"/></svg>Jetzt anrufen</span></a>
-        <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rethedamm+10%2C+21107+Hamburg" target="_blank" rel="noopener"><span><svg aria-hidden="true"><use href="#i-route"/></svg>Route planen</span></a>
-      </div>
-      <ul class="hero-facts ld">
-        <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rethedamm+10%2C+21107+Hamburg" target="_blank" rel="noopener">Rethedamm 10, 21107 Hamburg</a></li>
-        <li>Mo – Fr 07:00 – 16:00</li>
-      </ul>
+<main id="main"><span id="top" aria-hidden="true"></span>
+  <div id="world" class="world" data-anchor="top" aria-label="Kamerafahrt über den Betriebshof bis in den Hamburger Hafen"></div>
+  <template id="w-intro">
+    <div class="w-cta">
+      <a class="btn btn-primary" href="tel:+49407524680"><span><svg aria-hidden="true"><use href="#i-phone"/></svg>Jetzt anrufen</span></a>
+      <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rethedamm+10%2C+21107+Hamburg" target="_blank" rel="noopener"><span><svg aria-hidden="true"><use href="#i-route"/></svg>Route planen</span></a>
     </div>
-    <div class="hero-visual">
-      <div class="hero-media" data-depth="0.28">
-        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.webp" aria-hidden="true" disablepictureinpicture>
-          <source src="media/hero-720.mp4" type="video/mp4" media="(max-width: 900px)">
-          <source src="media/hero-1080.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="hero-meta">
-        <span class="status" id="status" role="status"><i></i><span>Mo–Fr ab 07:00 Uhr</span></span>
-        <button class="vid-toggle" id="vidToggle" type="button" aria-label="Hintergrundvideo pausieren" aria-pressed="false">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path id="vidIcon" fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
-        </button>
-      </div>
+    <ul class="w-facts">
+      <li><span class="status" id="status" role="status"><i></i><span>Mo–Fr ab 07:00 Uhr</span></span></li>
+      <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rethedamm+10%2C+21107+Hamburg" target="_blank" rel="noopener">Rethedamm 10, 21107 Hamburg</a></li>
+    </ul>
+  </template>
+  <template id="w-outro">
+    <div class="w-cta">
+      <a class="btn btn-primary" href="tel:+49407524680"><span><svg aria-hidden="true"><use href="#i-phone"/></svg>Jetzt anrufen</span></a>
+      <a class="btn btn-outline" href="#flotte"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg>Zur Flotte</span></a>
     </div>
-  </section>
+  </template>
 
+<div class="after-world">
   <div class="band" aria-hidden="true">
     <div class="band-track" data-x="0.35">
       <span>Flexibel</span><i></i><span>Einfach</span><i></i><span>Sicher</span><i></i><span class="q">Wir Hanseaten denken und handeln geradeaus</span><i></i><span>Flexibel</span><i></i><span>Einfach</span><i></i><span>Sicher</span><i></i>
@@ -454,9 +457,10 @@ p{margin:0 0 1em;text-wrap:pretty}
       </div>
     </div>
   </section>
+</div>
 </main>
 
-<footer class="ftr">
+<footer class="ftr after-world">
   <div class="wrap">
     <p class="ftr-big">Fahrzeug gesucht?<br><a href="tel:+49407524680">040 7524680</a></p>
     <div class="ftr-grid">
@@ -497,26 +501,44 @@ p{margin:0 0 1em;text-wrap:pretty}
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rethedamm+10%2C+21107+Hamburg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-route"/></svg>Route</a>
 </nav>
 
+<script src="scrub-engine.js"></script>
 <script>
 (function(){
   var d=document, root=d.documentElement;
   root.classList.add('js');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* --- video: pause control + reduced motion --- */
-  var v=d.getElementById('heroVideo'), btn=d.getElementById('vidToggle'), icon=d.getElementById('vidIcon');
-  function setState(playing){
-    btn.setAttribute('aria-pressed', String(!playing));
-    btn.setAttribute('aria-label', playing?'Hintergrundvideo pausieren':'Hintergrundvideo abspielen');
-    icon.setAttribute('d', playing?'M4 2h3v12H4zM9 2h3v12H9z':'M4 2l10 6-10 6z');
-  }
-  var userPaused=false;
-  function tryPlay(){ if(userPaused||reduce.matches) return; var p=v.play(); if(p&&p.then) p.then(function(){setState(true);},function(){setState(false);}); }
-  if(reduce.matches){ v.removeAttribute('autoplay'); v.pause(); setState(false); } else tryPlay();
-  btn.addEventListener('click',function(){ if(v.paused){ userPaused=false; v.play(); setState(true);} else { userPaused=true; v.pause(); setState(false);} });
-  d.addEventListener('visibilitychange',function(){ if(!d.hidden) tryPlay(); });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){ if(e[0].isIntersecting) tryPlay(); else v.pause(); }).observe(v);
+  /* --- scroll world: scroll-scrubbed camera flight in place of the hero --- */
+  var W=d.getElementById('world');
+  if(W && window.mountScrollWorld){
+    mountScrollWorld(W,{
+      nav:false, atmosphere:false, hint:'Scrollen', diveScroll:1.4, crossfade:0.08,
+      sections:[
+        {id:'hof', label:'Betriebshof', still:'media/sw/scene0.webp', clip:'media/sw/scene0.mp4', accent:'#8F4896', linger:.3,
+         eyebrow:'Lkw-Vermietung · Hamburg', title:'Trailer und Zugmaschinen mieten',
+         body:'Sattelzugmaschinen und Auflieger aller Art für Ihr Transportgeschäft – vom Rethedamm aus, verbindlich und geradeaus.'},
+        {id:'planen', label:'Planenauflieger', still:'media/sw/scene1.webp', clip:'media/sw/scene1.mp4', accent:'#8F4896', linger:.35,
+         eyebrow:'Gardinen- und Megaauflieger', title:'Plane auf, Ware rein',
+         body:'Seitlich zu öffnende Plane für schnelles Be- und Entladen – oder mehr Innenhöhe bei niedriger Ladeebene für volumige Güter.',
+         tags:['Gardinenauflieger','Megaauflieger','Sattelzugmaschinen']},
+        {id:'kuehl', label:'Kühl & Koffer', still:'media/sw/scene2.webp', clip:'media/sw/scene2.mp4', accent:'#8F4896', linger:.35,
+         eyebrow:'Kühl- und Kofferauflieger', title:'Geschützt unterwegs',
+         body:'Temperaturgeführte Transporte für Lebensmittel und empfindliche Waren – oder feste Wände und verschließbare Türen für Ihre Fracht.',
+         tags:['Kühlauflieger','Kofferauflieger']},
+        {id:'hafen', label:'Hafen', still:'media/sw/scene3.webp', clip:'media/sw/scene3.mp4', accent:'#8F4896',
+         eyebrow:'Hafen- und Terminalverkehr', title:'Containerchassis für den Hafen',
+         body:'Das Fahrgestell für den Containertransport – passend für den Hafen- und Terminalverkehr. Verfügbarkeit und Konditionen erfahren Sie direkt am Telefon.',
+         tags:['Containerchassis']}
+      ],
+      connectors:[]
+    });
+    var copies=W.querySelectorAll('.sw-copy');
+    /* the first scene carries the page's h1 */
+    var t0=copies[0]&&copies[0].querySelector('.sw-copy__title');
+    if(t0){ var h1=d.createElement('h1'); h1.className=t0.className; h1.textContent=t0.textContent; t0.replaceWith(h1); }
+    if(copies[0]) copies[0].appendChild(d.getElementById('w-intro').content.cloneNode(true));
+    if(copies[copies.length-1]) copies[copies.length-1].appendChild(d.getElementById('w-outro').content.cloneNode(true));
+    W.querySelectorAll('.sw-copy__num').forEach(function(n){ n.setAttribute('aria-hidden','true'); });
   }
 
   /* --- open / closed (Europe/Berlin) --- */
@@ -526,8 +548,8 @@ p{margin:0 0 1em;text-wrap:pretty}
     var wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
     var mins=parseInt(get('hour'),10)*60+parseInt(get('minute'),10);
     var weekday=wd>=1&&wd<=5, open=weekday&&mins>=420&&mins<960;
-    var s=d.getElementById('status'), label=s.querySelector('span');
-    if(open){ s.classList.add('open'); label.textContent='Jetzt geöffnet · bis 16:00'; }
+    var s=d.getElementById('status'), label=s&&s.querySelector('span');
+    if(!label){} else if(open){ s.classList.add('open'); label.textContent='Jetzt geöffnet · bis 16:00'; }
     else{
       var next=(weekday&&mins<420)?'heute 07:00':(wd===5||wd===6||wd===0)?'Mo 07:00':['So','Mo','Di','Mi','Do','Fr','Sa'][wd+1]+' 07:00';
       label.textContent='Geschlossen · öffnet '+next;
@@ -554,6 +576,7 @@ p{margin:0 0 1em;text-wrap:pretty}
     ticking=false;
     var y=window.scrollY;
     hdr.classList.toggle('is-solid', y>8);
+    if(W) W.classList.toggle('sw-past', W.getBoundingClientRect().bottom < 0);
     mbar.classList.toggle('show', y>vh*.6);
     if(reduce.matches) return;
     var k=window.innerWidth<760?.6:1;
@@ -561,7 +584,6 @@ p{margin:0 0 1em;text-wrap:pretty}
       var L=layers[i], r=L.host.getBoundingClientRect();
       if(r.bottom<-200||r.top>vh+200) continue;
       var c=(r.top+r.height/2)-vh/2;
-      if(L.host.classList.contains('hero')) c=-y;
       var ty=-c*L.dy*k, tx=-c*L.dx*k;
       L.el.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0)';
       if(L.fade) L.el.style.opacity=Math.max(0,1-y/(vh*.8)).toFixed(3);
