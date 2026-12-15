@@ -87,7 +87,7 @@ function mountScrollWorld(container, config) {
   const SEGMENTS = [];
   SECTIONS.forEach((s, i) => {
     const dive = { kind: 'dive', si: i, clip: s.clip, clipM: s.clipMobile, still: s.still, stillM: s.stillMobile,
-                   accent: s.accent, w: s.scroll || DIVE_W, linger: s.linger || 0, frames: s.frames || null };
+                   accent: s.accent, w: s.scroll || DIVE_W, linger: s.linger || 0 };
     SEGMENTS.push(dive);
     s._seg = dive;
     // A connector is optional: if connectors[i] is falsy, the two dives simply
@@ -195,77 +195,11 @@ function mountScrollWorld(container, config) {
     window.scrollTo({ top: seg.start + (seg.end - seg.start) * 0.5, behavior: reduce ? 'auto' : 'smooth' });
   }
 
-  let loadBusy = false;   // fetch one clip at a time so the visible one arrives first
-
-  // ---- image-sequence mode (section.frames = {dir, dirMobile, count, ext}) ----
-  // Scrubbing <video> by currentTime is never fully smooth (every seek is a decode).
-  // An image sequence drawn to a canvas is: each scroll step is just a drawImage of an
-  // already-decoded frame. Frames load coarse→fine (every 8th, 4th, 2nd, then all), so a
-  // scene is scrubbable early and sharpens as the rest arrives; the current scene and
-  // the ones ahead get priority.
-  const PASSES = [8, 4, 2, 1];
-  let inflight = 0, prio = [];
-  const MAXF = 6;
-  function initFrames(s) {
-    if (s.fr) return;
-    const f = s.frames, mob = isMobile() && f.dirMobile;
-    const cv = document.createElement('canvas');
-    cv.className = 'sw-scene__video';
-    s.el.appendChild(cv);
-    s.fr = { dir: mob ? f.dirMobile : f.dir, ext: f.ext || 'webp', n: f.count, imgs: new Array(f.count),
-             ok: new Uint8Array(f.count), req: new Uint8Array(f.count), cv, ctx: cv.getContext('2d'), drawn: -1 };
-    s.hasClip = true; s.video = null;
-  }
-  function nextFrame(s) {
-    const F = s.fr; if (!F) return -1;
-    for (const st of PASSES) for (let k = 0; k < F.n; k += st) if (!F.req[k]) return k;
-    return F.req[F.n - 1] ? -1 : F.n - 1;
-  }
-  function pump() {
-    while (inflight < MAXF) {
-      let pick = null, k = -1;
-      // coarse pass of every queued scene before the fine passes of any
-      for (const st of PASSES) {
-        for (const s of prio) { const F = s.fr; if (!F) continue;
-          for (let j = 0; j < F.n; j += st) if (!F.req[j]) { pick = s; k = j; break; }
-          if (pick) break; }
-        if (pick) break;
-      }
-      if (!pick) { const s = prio.find(x => x.fr && x.fr.n && !x.fr.req[x.fr.n - 1]); if (s) { pick = s; k = s.fr.n - 1; } }
-      if (!pick) return;
-      const F = pick.fr; F.req[k] = 1; inflight++;
-      const im = new Image(); im.decoding = 'async';
-      const done = ok => { inflight--; if (ok) { F.imgs[k] = im; F.ok[k] = 1; if (!pick.ready) { pick.ready = true; pick.cur = pick.target; } F.drawn = -2; } pump(); };
-      im.onload = () => { (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => done(true)); };
-      im.onerror = () => done(false);
-      im.src = F.dir + k + '.' + F.ext;
-    }
-  }
-  function drawFrames(s) {
-    const F = s.fr; if (!F || !s.ready) return;
-    const pos = clamp(s.cur) * (F.n - 1);
-    let a = Math.floor(pos), b = Math.min(F.n - 1, a + 1);
-    while (a > 0 && !F.ok[a]) a--;
-    while (b < F.n - 1 && !F.ok[b]) b++;
-    if (!F.ok[a]) { a = b; } if (!F.ok[b]) b = a;
-    if (!F.ok[a]) return;
-    const span = b - a, mix = span > 0 ? clamp((pos - a) / span) : 0;
-    const key = a * 10000 + b + Math.round(mix * 40) / 41;
-    if (key === F.drawn) return;
-    F.drawn = key;
-    const A = F.imgs[a];
-    if (F.cv.width !== A.naturalWidth) { F.cv.width = A.naturalWidth; F.cv.height = A.naturalHeight; }
-    F.ctx.globalAlpha = 1; F.ctx.drawImage(A, 0, 0);
-    if (mix > 0.02 && b !== a) { F.ctx.globalAlpha = mix; F.ctx.drawImage(F.imgs[b], 0, 0, F.cv.width, F.cv.height); F.ctx.globalAlpha = 1; }
-    if (!s.el.classList.contains('has-clip')) s.el.classList.add('has-clip');
-  }
-
   function loadClip(s) {
-    if (!reduce && s.frames) { initFrames(s); return; }
     // Under prefers-reduced-motion we never load the clips at all — the stills stay up
     // and simply cross-dissolve as you scroll. No scrubbed video motion, no decode cost.
-    if (reduce || s.loading || !s.clip || loadBusy) return;
-    s.loading = true; loadBusy = true;
+    if (reduce || s.loading || !s.clip) return;
+    s.loading = true;
     // Serve the lighter mobile encode on phones when one was provided.
     const url = (isMobile() && s.clipM) ? s.clipM : s.clip;
     fetch(url).then(r => r.ok ? r.blob() : Promise.reject(new Error('404')))
@@ -275,20 +209,14 @@ function mountScrollWorld(container, config) {
         v.muted = true; v.playsInline = true; v.preload = 'auto';
         v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
         v.src = URL.createObjectURL(blob);
-        v.addEventListener('loadedmetadata', () => {
-          // Start exactly where the scroll already is: no catch-up sprint from frame 0.
-          s.cur = s.target; s.ready = true;
-          try { v.currentTime = Math.min(s.cur, 0.999) * (v.duration || 1) + 0.001; } catch (e) {}
-          loadBusy = false; read();
-        });
+        v.addEventListener('loadedmetadata', () => { s.ready = true; read(); });
         // Reveal the video (hide the still poster) only once a real frame has
         // painted — on iOS a seeked-but-never-played muted video stays blank, so
         // hiding the still on metadata alone would flash an empty scene.
         v.addEventListener('seeked', () => { s.el.classList.add('has-clip'); }, { once: true });
         v.addEventListener('loadeddata', () => { try { v.pause(); } catch (e) {} if (userReady) primeVideo(v); });
-        v.addEventListener('error', () => { loadBusy = false; }, { once: true });
         s.el.appendChild(v); s.video = v; s.hasClip = true;
-      }).catch(() => { s.loading = false; loadBusy = false; });
+      }).catch(() => { s.loading = false; });
   }
 
   function read() {
@@ -297,23 +225,9 @@ function mountScrollWorld(container, config) {
     let ci = 0;
     for (let i = 0; i < NSEG; i++) if (y >= SEGMENTS[i].start) ci = i;
 
-    {
-      const dist = i => (y >= SEGMENTS[i].start && y <= SEGMENTS[i].end) ? -1
-        : (SEGMENTS[i].start >= y ? SEGMENTS[i].start - y : (y - SEGMENTS[i].end) * 3);
-      const near = SEGMENTS.map((s, i) => i).filter(i => SEGMENTS[i].frames && y > SEGMENTS[i].start - 2.5 * vh && y < SEGMENTS[i].end + 1.6 * vh)
-        .sort((a, b) => dist(a) - dist(b)).map(i => SEGMENTS[i]);
-      near.forEach(s => loadClip(s));
-      prio = near; pump();
-    }
-    if (!loadBusy) {
-      // Current scene first, then the ones ahead in scroll order, then the ones behind.
-      const dist = i => (y >= SEGMENTS[i].start && y <= SEGMENTS[i].end) ? -1
-        : (SEGMENTS[i].start >= y ? SEGMENTS[i].start - y : (y - SEGMENTS[i].end) * 3);
-      const order = SEGMENTS.map((s, i) => i).sort((a, b) => dist(a) - dist(b));
-      for (const i of order) { const s = SEGMENTS[i]; if (s.frames) continue; if (!s.loading && y > s.start - 2.5 * vh && y < s.end + 1.6 * vh) { loadClip(s); break; } }
-    }
     for (let i = 0; i < NSEG; i++) {
       const s = SEGMENTS[i];
+      if (y > s.start - 1.6 * vh && y < s.end + 1.6 * vh) loadClip(s);
       const local = clamp((y - s.start) / (s.end - s.start), 0, 1);
       s.target = s.linger ? lingerEase(local, s.linger) : local;
       let outside = 0;
@@ -360,14 +274,6 @@ function mountScrollWorld(container, config) {
     const eps = isMobile() ? 0.02 : 0.008;   // coarser seek step on phones = fewer decodes
     for (let i = 0; i < NSEG; i++) {
       const s = SEGMENTS[i];
-      if (s.fr) {
-        if (!s.ready) continue;
-        if (!s.visible && Math.abs(s.cur - s.target) < 0.0005) continue;
-        s.cur += (s.target - s.cur) * (reduce ? 1 : 0.22);
-        if (Math.abs(s.cur - s.target) < 0.0004) s.cur = s.target;
-        drawFrames(s);
-        continue;
-      }
       if (!s.hasClip || !s.ready || !s.video) continue;
       // Never queue a seek while the decoder is still resolving the last one.
       // On phones a fast flick would otherwise pile up seeks and freeze the clip;
@@ -477,7 +383,7 @@ function injectCSS() {
   .sw-stage{position:fixed;inset:0;z-index:10;pointer-events:none;}
   .sw-scene{position:absolute;inset:0;opacity:0;overflow:hidden;will-change:opacity;}
   .sw-scene__video,.sw-scene__still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;}
-  .sw-scene__still{will-change:transform;} .sw-scene__still{transition:opacity .45s ease;} .sw-scene.has-clip .sw-scene__still{opacity:0;} .sw-scene__video{z-index:1;opacity:0;transition:opacity .45s ease;} .sw-scene.has-clip .sw-scene__video{opacity:1;}
+  .sw-scene__still{will-change:transform;} .sw-scene.has-clip .sw-scene__still{opacity:0;} .sw-scene__video{z-index:1;}
   .sw-copylayer{position:fixed;inset:0;z-index:20;pointer-events:none;}
   .sw-copylayer::before{content:"";position:absolute;inset:0;width:min(58vw,780px);background:linear-gradient(90deg,var(--sw-bg) 0%,color-mix(in srgb,var(--sw-bg) 82%,transparent) 34%,color-mix(in srgb,var(--sw-bg) 40%,transparent) 62%,transparent 100%);}
   .sw-copy{position:absolute;left:clamp(18px,5vw,64px);top:50%;transform:translateY(-50%);width:min(42vw,460px);opacity:0;will-change:opacity,transform;}

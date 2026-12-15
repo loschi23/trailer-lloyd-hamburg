@@ -268,21 +268,6 @@ p{margin:0 0 1em;text-wrap:pretty}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
-/* GSAP owns reveals when it loads: no CSS transition fighting the tween */
-.gsap .rv{transition:none}
-.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.split-w{display:inline-block;will-change:transform,opacity}
-/* Lenis */
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
-/* static first frame without JavaScript */
-.nojs-hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:center;margin-top:var(--hdr);background:var(--mist)}
-.nojs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.nojs-hero .wrap{position:relative}
-.nojs-hero .box{max-width:540px;background:rgba(255,255,255,.94);padding:32px}
-.nojs-hero h1{margin:12px 0 0;font-size:clamp(34px,3.5vw,60px);line-height:1.02}
-.nojs-hero p{color:var(--muted);margin:16px 0 24px}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -295,12 +280,11 @@ html.lenis,html.lenis body{height:auto}
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
-<!-- Interface icons: Solar icon set via Iconify (api.iconify.design, CC BY 4.0, 480 Design). Vehicle icons + logo in brand/ are Trailer Lloyd's own assets. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5562 12.9062L16.1007 13.359C16.1007 13.359 15.0181 14.4355 12.0631 11.4972C9.10812 8.55901 10.1907 7.48257 10.1907 7.48257L10.4775 7.19738C11.1841 6.49484 11.2507 5.36691 10.6342 4.54348L9.37326 2.85908C8.61028 1.83992 7.13596 1.70529 6.26145 2.57483L4.69185 4.13552C4.25823 4.56668 3.96765 5.12559 4.00289 5.74561C4.09304 7.33182 4.81071 10.7447 8.81536 14.7266C13.0621 18.9492 17.0468 19.117 18.6763 18.9651C19.1917 18.9171 19.6399 18.6546 20.0011 18.2954L21.4217 16.883C22.3806 15.9295 22.1102 14.2949 20.8833 13.628L18.9728 12.5894C18.1672 12.1515 17.1858 12.2801 16.5562 12.9062Z"/></symbol>
-  <symbol id="i-route" viewBox="0 0 24 24"><path fill="currentColor" d="M4.49746 20.835L21.0072 13.4725C22.3309 12.8822 22.3309 11.1178 21.0072 10.5275L4.49746 3.16496C3.00163 2.49789 1.45006 3.97914 2.19099 5.36689L5.34302 11.2706C5.58817 11.7298 5.58818 12.2702 5.34302 12.7294L2.19099 18.6331C1.45007 20.0209 3.00163 21.5021 4.49746 20.835Z"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12H20M14 18L20 12L14 6"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11l19-9-9 19-2-8-8-2z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
 </svg>
 
 <header class="hdr" id="hdr">
@@ -318,7 +302,6 @@ html.lenis,html.lenis body{height:auto}
 
 <main id="main"><span id="top" aria-hidden="true"></span>
   <div id="world" class="world" data-anchor="top" aria-label="Kamerafahrt über den Betriebshof bis in den Hamburger Hafen"></div>
-  <noscript><div class="nojs-hero"><img src="media/sw/scene0.webp" alt="Betriebshof von Trailer Lloyd mit zwei MAN-Zugmaschinen" width="1920" height="1080"><div class="wrap"><div class="box"><span class="kicker">Lkw-Vermietung · Hamburg</span><h1>Trailer und Zugmaschinen mieten</h1><p>Sattelzugmaschinen und Auflieger aller Art für Ihr Transportgeschäft – vom Rethedamm aus, verbindlich und geradeaus.</p><a class="btn btn-primary" href="tel:+49407524680"><span>Jetzt anrufen</span></a></div></div></div></noscript>
   <template id="w-intro">
     <div class="w-cta">
       <a class="btn btn-primary" href="tel:+49407524680"><span><svg aria-hidden="true"><use href="#i-phone"/></svg>Jetzt anrufen</span></a>
@@ -518,10 +501,6 @@ html.lenis,html.lenis body{height:auto}
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rethedamm+10%2C+21107+Hamburg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-route"/></svg>Route</a>
 </nav>
 
-<!-- Motion stack: GSAP 3.15.1 + ScrollTrigger (gsap.com standard license, no charge) and Lenis 1.3.30 (MIT) as the single smooth-scroll engine; self-hosted in vendor/ -->
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
 <script src="scrub-engine.js"></script>
 <script>
 (function(){
@@ -535,18 +514,18 @@ html.lenis,html.lenis body{height:auto}
     mountScrollWorld(W,{
       nav:false, atmosphere:false, hint:'Scrollen', diveScroll:1.4, crossfade:0.08,
       sections:[
-        {id:'hof', label:'Betriebshof', still:'media/sw/scene0.webp', stillMobile:'media/sw/scene0-m.webp', frames:{dir:'media/sw/f0/', dirMobile:'media/sw/f0-m/', count:72}, accent:'#8F4896', linger:.3,
+        {id:'hof', label:'Betriebshof', still:'media/sw/scene0.webp', clip:'media/sw/scene0.mp4', accent:'#8F4896', linger:.3,
          eyebrow:'Lkw-Vermietung · Hamburg', title:'Trailer und Zugmaschinen mieten',
          body:'Sattelzugmaschinen und Auflieger aller Art für Ihr Transportgeschäft – vom Rethedamm aus, verbindlich und geradeaus.'},
-        {id:'planen', label:'Planenauflieger', still:'media/sw/scene1.webp', stillMobile:'media/sw/scene1-m.webp', frames:{dir:'media/sw/f1/', dirMobile:'media/sw/f1-m/', count:72}, accent:'#8F4896', linger:.35,
+        {id:'planen', label:'Planenauflieger', still:'media/sw/scene1.webp', clip:'media/sw/scene1.mp4', accent:'#8F4896', linger:.35,
          eyebrow:'Gardinen- und Megaauflieger', title:'Plane auf, Ware rein',
          body:'Seitlich zu öffnende Plane für schnelles Be- und Entladen – oder mehr Innenhöhe bei niedriger Ladeebene für volumige Güter.',
          tags:['Gardinenauflieger','Megaauflieger','Sattelzugmaschinen']},
-        {id:'kuehl', label:'Kühl & Koffer', still:'media/sw/scene2.webp', stillMobile:'media/sw/scene2-m.webp', frames:{dir:'media/sw/f2/', dirMobile:'media/sw/f2-m/', count:48}, accent:'#8F4896', linger:.35,
+        {id:'kuehl', label:'Kühl & Koffer', still:'media/sw/scene2.webp', clip:'media/sw/scene2.mp4', accent:'#8F4896', linger:.35,
          eyebrow:'Kühl- und Kofferauflieger', title:'Geschützt unterwegs',
          body:'Temperaturgeführte Transporte für Lebensmittel und empfindliche Waren – oder feste Wände und verschließbare Türen für Ihre Fracht.',
          tags:['Kühlauflieger','Kofferauflieger']},
-        {id:'hafen', label:'Hafen', still:'media/sw/scene3.webp', stillMobile:'media/sw/scene3-m.webp', frames:{dir:'media/sw/f3/', dirMobile:'media/sw/f3-m/', count:72}, accent:'#8F4896',
+        {id:'hafen', label:'Hafen', still:'media/sw/scene3.webp', clip:'media/sw/scene3.mp4', accent:'#8F4896',
          eyebrow:'Hafen- und Terminalverkehr', title:'Containerchassis für den Hafen',
          body:'Das Fahrgestell für den Containertransport – passend für den Hafen- und Terminalverkehr. Verfügbarkeit und Konditionen erfahren Sie direkt am Telefon.',
          tags:['Containerchassis']}
@@ -581,61 +560,9 @@ html.lenis,html.lenis body{height:auto}
 
   var hdr=d.getElementById('hdr'), mbar=d.getElementById('mbar');
 
-  /* --- motion system: GSAP + ScrollTrigger + Lenis (skipped entirely under reduced motion) --- */
-  var rv=d.querySelectorAll('.rv'), G=window.gsap, ST=window.ScrollTrigger, lenis=null;
-  function splitWords(el){
-    /* accessible name stays unsplit (aria-label on the heading); the animated words are aria-hidden */
-    if(!el || el.querySelector('a,em,strong,b,br,span')) return null;
-    var txt=el.textContent.replace(/\s+/g,' ').trim(); if(!txt) return null;
-    el.textContent=''; el.setAttribute('aria-label',txt);
-    var vis=d.createElement('span'); vis.setAttribute('aria-hidden','true');
-    txt.split(' ').forEach(function(w,i){ if(i) vis.appendChild(d.createTextNode(' ')); var s=d.createElement('span'); s.className='split-w'; s.textContent=w; vis.appendChild(s); });
-    el.appendChild(vis);
-    return vis.querySelectorAll('.split-w');
-  }
-  if(G && ST && !reduce.matches){
-    root.classList.add('gsap'); G.registerPlugin(ST);
-    var ease='expo.out';
-    /* single smooth-scroll engine; touch keeps native scrolling */
-    if(window.Lenis){
-      lenis=new Lenis({lerp:.11, wheelMultiplier:1, autoRaf:false});
-      lenis.on('scroll', ST.update);
-      G.ticker.add(function(t){ lenis.raf(t*1000); });
-      G.ticker.lagSmoothing(0);
-      root.classList.add('lenis-on');
-      d.addEventListener('click',function(e){
-        var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a || a.classList.contains('skip')) return;
-        var id=a.getAttribute('href'); if(id.length<2) return;
-        var t=d.getElementById(id.slice(1)); if(!t) return;
-        e.preventDefault();
-        lenis.scrollTo(id==='#top'?0:t,{offset:-(hdr?hdr.offsetHeight:0), duration:1.2});
-        history.replaceState(null,'',id);
-      });
-    }
-    /* hero intro: animates children of the first scene only (the engine owns .sw-copy itself) */
-    var c0=W&&W.querySelector('.sw-copy');
-    if(c0){
-      var h1w=splitWords(c0.querySelector('h1'));
-      var tl=G.timeline({defaults:{ease:ease}, delay:.15});
-      tl.from(c0.querySelector('.sw-copy__eyebrow'),{opacity:0,x:-16,duration:.7});
-      if(h1w) tl.from(h1w,{yPercent:60,opacity:0,duration:.9,stagger:.06},'-=.45');
-      tl.from(c0.querySelector('.sw-copy__body'),{y:14,opacity:0,duration:.8},'-=.6')
-        .from(c0.querySelectorAll('.w-cta .btn'),{y:12,duration:.7,stagger:.07},'-=.6')   /* CTA stays visible + clickable throughout */
-        .from(c0.querySelectorAll('.w-facts li'),{opacity:0,y:8,duration:.6,stagger:.06},'-=.5');
-    }
-    /* section choreography: headings word by word, then copy and media in DOM order */
-    d.querySelectorAll('.after-world h2').forEach(function(h){
-      var w=splitWords(h); if(!w) return;
-      G.set(h,{opacity:1,y:0});
-      G.set(w,{yPercent:70,opacity:0});
-      ST.create({trigger:h,start:'top 86%',once:true,onEnter:function(){ G.to(w,{yPercent:0,opacity:1,duration:.9,stagger:.05,ease:ease}); }});
-    });
-    var rest=[].filter.call(rv,function(el){ return !(el.tagName==='H2' && el.querySelector('.split-w')); });
-    ST.batch(rest,{start:'top 90%',once:true,onEnter:function(b){ G.to(b,{opacity:1,y:0,duration:.95,stagger:.08,ease:ease,overwrite:true}); }});
-    if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){ ST.refresh(); });
-    window.addEventListener('load',function(){ ST.refresh(); });
-    window.addEventListener('pagehide',function(){ if(lenis) lenis.destroy(); ST.getAll().forEach(function(t){ t.kill(); }); });
-  } else if('IntersectionObserver' in window && !reduce.matches){
+  /* --- reveal --- */
+  var rv=d.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce.matches){
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'});
     rv.forEach(function(el){ io.observe(el); });
   } else rv.forEach(function(el){ el.classList.add('in'); });
