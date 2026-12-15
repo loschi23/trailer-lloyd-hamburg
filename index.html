@@ -104,7 +104,23 @@ p{margin:0 0 1em;text-wrap:pretty}
 .nav a{text-decoration:none;padding:8px 0;transition:color .2s}
 .nav a:not(.btn):hover{color:var(--violet)}
 .nav .btn{min-height:44px;padding:0 20px;font-size:15px}
-@media (max-width:980px){.nav a:not(.btn){display:none}}
+.nav-links{display:flex;align-items:center;gap:32px}
+.menu-btn{display:none;align-items:center;gap:10px;min-height:44px;padding:0 4px;border:0;background:none;cursor:pointer;font:800 italic 14px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--text)}
+.menu-btn__bars,.menu-btn__bars::before,.menu-btn__bars::after{display:block;width:22px;height:2px;background:currentColor;transition:transform .25s var(--ease),opacity .2s}
+.menu-btn__bars{position:relative}
+.menu-btn__bars::before,.menu-btn__bars::after{content:"";position:absolute;left:0}
+.menu-btn__bars::before{top:-7px}.menu-btn__bars::after{top:7px}
+.menu-btn[aria-expanded="true"] .menu-btn__bars{background:transparent}
+.menu-btn[aria-expanded="true"] .menu-btn__bars::before{transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-btn__bars::after{transform:translateY(-7px) rotate(-45deg)}
+.menu-btn:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+@media (max-width:980px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:var(--hdr);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;box-shadow:0 1px 0 var(--line),0 18px 32px rgba(17,17,17,.12);padding:8px 0 16px}
+  .nav-links.is-open{display:flex}
+  .nav-links a{padding:16px clamp(20px,5vw,40px);font:800 italic 18px/1.2 var(--display);text-transform:uppercase;letter-spacing:.02em;border-top:1px solid var(--line)}
+  .nav-links a:first-child{border-top:0}
+}
 @media (max-width:560px){:root{--hdr:64px}.brand img{width:131px;height:33px}.nav .btn{padding:0 14px}.nav .btn .lbl{display:none}}
 
 /* ---------- scroll world (replaces the hero) ---------- */
@@ -291,10 +307,13 @@ p{margin:0 0 1em;text-wrap:pretty}
   <div class="wrap">
     <a class="brand" href="#top"><img src="brand/trailerlloyd-logo.svg" width="167" height="42" alt="Trailer Lloyd Rental – zum Seitenanfang"></a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#ueber-uns">Über uns</a>
-      <a href="#flotte">Flotte</a>
-      <a href="#stimmen">Stimmen</a>
-      <a href="#standort">Standort</a>
+      <div class="nav-links" id="nav-links">
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#flotte">Flotte</a>
+        <a href="#stimmen">Stimmen</a>
+        <a href="#standort">Standort</a>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__lbl">Menü</span></button>
       <a class="btn btn-primary" href="tel:+49407524680" aria-label="040 7524680 anrufen"><span><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="lbl">040 7524680</span></span></a>
     </nav>
   </div>
@@ -559,6 +578,17 @@ p{margin:0 0 1em;text-wrap:pretty}
   }catch(e){}
 
   var hdr=d.getElementById('hdr'), mbar=d.getElementById('mbar');
+
+  /* --- mobile/tablet menu --- */
+  var mbtn=d.querySelector('.menu-btn'), mlinks=d.getElementById('nav-links');
+  function setMenu(open){ mlinks.classList.toggle('is-open',open); mbtn.setAttribute('aria-expanded',open?'true':'false'); }
+  if(mbtn&&mlinks){
+    mbtn.addEventListener('click',function(){ setMenu(mbtn.getAttribute('aria-expanded')!=='true'); });
+    mlinks.addEventListener('click',function(e){ if(e.target.closest('a')) setMenu(false); });
+    d.addEventListener('keydown',function(e){ if(e.key==='Escape'&&mbtn.getAttribute('aria-expanded')==='true'){ setMenu(false); mbtn.focus(); } });
+    d.addEventListener('click',function(e){ if(!e.target.closest('.nav')) setMenu(false); });
+    window.matchMedia('(min-width:981px)').addEventListener('change',function(m){ if(m.matches) setMenu(false); });
+  }
 
   /* --- reveal --- */
   var rv=d.querySelectorAll('.rv');
